@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abdulinadd.github.io/abdulin-portfolio/sitemap.xml
