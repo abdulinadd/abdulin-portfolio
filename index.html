@@ -138,6 +138,9 @@ html{scrollbar-color:var(--blue) var(--paper-3);scrollbar-width:thin}
 .nav-link:hover{color:var(--blue);background:var(--blue-soft)}
 .nav-link.active{color:var(--blue)}
 .nav-link.active::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--blue);border-radius:2px}
+.nav-cross{display:inline-flex;align-items:center;gap:5px;margin-left:4px;padding-left:14px;border-left:1px solid var(--line);border-radius:0}
+.nav-cross:hover{background:transparent}
+.nav-cross .icon{width:13px;height:13px}
 .header-actions{display:flex;align-items:center;gap:12px}
 .nav-toggle{display:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:transparent;align-items:center;justify-content:center}
 .scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--blue);transition:width .1s linear}
@@ -313,6 +316,11 @@ html{scrollbar-color:var(--blue) var(--paper-3);scrollbar-width:thin}
 .footer-inner{display:flex;justify-content:flex-end;align-items:center;gap:20px;font-size:13px}
 .footer-inner a{display:inline-flex;align-items:center;gap:6px;color:#fff}
 .footer-inner a:hover{color:var(--amber)}
+.smm-link{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);transition:border-color .2s,transform .2s}
+.smm-link:hover{border-color:var(--blue);transform:translateY(-2px)}
+.smm-link strong{display:block;font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--ink);margin-bottom:2px}
+.smm-link .smm-link-sub{display:block;font-size:13px;line-height:1.45;color:var(--muted)}
+.smm-link .icon{color:var(--blue);flex:none}
 
 /* ===== Dialogs ===== */
 dialog{border:0;padding:0;border-radius:18px;background:var(--paper-2);color:var(--ink);max-width:min(760px,calc(100% - 32px));width:100%;max-height:calc(100dvh - 48px);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -387,6 +395,9 @@ body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;op
 .dialog-footer{position:sticky;bottom:0;background:var(--paper-2);padding:20px 0 4px;margin-top:8px;box-shadow:0 -12px 24px rgba(255,255,255,.9)}
 
 /* ===== Responsive ===== */
+@media (min-width:901px) and (max-width:1180px){
+  .nav-cross{display:none}
+}
 @media (max-width:1100px){
   .hero-grid{gap:40px}
   .hero-side-note{display:none}
@@ -400,6 +411,7 @@ body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;op
   .main-nav.open{transform:none;opacity:1;visibility:visible}
   .nav-link{padding:14px 12px;font-size:16px}
   .nav-link.active::after{display:none}
+  .nav-cross{border-left:0;margin-left:0;margin-top:6px;padding-left:12px;border-top:1px solid var(--line);padding-top:14px;border-radius:0}
   .nav-toggle{display:flex}
   .header-cta{display:none}
   .hero-grid{grid-template-columns:1fr;gap:48px}
@@ -555,6 +567,7 @@ body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;op
       <a class="nav-link" href="#experience">Опыт</a>
       <a class="nav-link" href="#about">Обо мне</a>
       <a class="nav-link" href="#contact">Контакты</a>
+      <a class="nav-link nav-cross" href="smm.html">SMM и контент <svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
     </nav>
     <div class="header-actions">
       <a class="btn btn-primary btn-sm header-cta" href="#contact">Обсудить задачу <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg></a>
@@ -947,6 +960,10 @@ body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;op
               </div>
             </details>
           </div>
+          <a class="smm-link" href="smm.html">
+            <span><strong>SMM-портфолио</strong><span class="smm-link-sub">Реальные публикации и цифры: «Молния», ZAYCEV.NET, «Алабуга Старт», Конгресс татар</span></span>
+            <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -1038,6 +1055,7 @@ body::after{content:'';position:fixed;inset:0;z-index:999;pointer-events:none;op
 
 <footer class="site-footer">
   <div class="container footer-inner">
+    <a href="smm.html">SMM и контент <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg></a>
     <a href="#top">Наверх <svg class="icon icon-sm"><use href="#i-arrow-up"/></svg></a>
   </div>
 </footer>
